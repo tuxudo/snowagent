@@ -108,7 +108,7 @@ class Snowagent_controller extends Module_controller
     public function get_data($serial_number = '')
     {
         // Remove non-serial number characters
-        $serial_number = preg_replace("/[^A-Za-z0-9_\-]]/", '', $serial_number);
+        $serial_number = preg_replace("/[^A-Za-z0-9_\-]/", '', $serial_number);
 
         $sql = "SELECT sitename, configname, server_address, version, build, rev, version_long, client_cert, http_ssl_verify, snowpack_count, software_scan_running_processes, software_scan_jar
                     FROM snowagent 
