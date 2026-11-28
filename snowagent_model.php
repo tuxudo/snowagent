@@ -21,6 +21,9 @@ class Snowagent_model extends \Model {
 		$this->rs['drop_location'] = '';
 		$this->rs['software_scan_running_processes'] = ''; // True/False
 		$this->rs['software_scan_jar'] = ''; // True/False
+		$this->rs['saas_chrome_enabled'] = ''; // True/False
+		$this->rs['scan_include_paths'] = ''; // Include paths
+		$this->rs['scan_exclude_paths'] = ''; // Exclude paths
 		$this->rs['http_ssl_verify'] = ''; // True/False
 		$this->rs['snowpack_count'] = null;
 
@@ -41,43 +44,51 @@ class Snowagent_model extends \Model {
 	 **/
 	function process($plist)
 	{
-        // If plist is empty, echo out error
-        if (! $plist) {
+		// If plist is empty, echo out error
+		if (! $plist) {
 			echo ("Error Processing snowagent module: No data found");
-		} else { 
-
-            $parser = new CFPropertyList();
-            $parser->parse($plist, CFPropertyList::FORMAT_XML);
-            $myList = $parser->toArray();
-
-            $typeList = array(
-                'version' => null,
-                'version_long' => null,
-                'build' => null,
-                'rev' => null,
-                'sitename' => null,
-                'configname' => null,
-                'server_address' => null,
-                'client_cert' => null,
-                'client_cert_password' => null,
-                'drop_location' => null,
-                'software_scan_running_processes' => null,
-                'software_scan_jar' => null,
-                'http_ssl_verify' => null
-                'snowpack_count' => null
-            );
-
-            // Process each key
-            foreach ($typeList as $key => $value) {
-                $this->rs[$key] = $value;
-                if(array_key_exists($key, $myList))
-                {
-                    $this->rs[$key] = $myList[$key];
-                }
-            }
-
-            // Save the data, I want some soup
-            $this->save();
+			return;
 		}
+
+		$parser = new CFPropertyList();
+		$parser->parse($plist, CFPropertyList::FORMAT_XML);
+		$myList = $parser->toArray();
+
+		// Snow Agent was uninstalled; client sends empty plist — remove row
+		if (empty($myList)) {
+			$this->deleteWhere('serial_number=?', $this->serial_number);
+			return;
+		}
+
+		$typeList = array(
+			'version' => null,
+			'version_long' => null,
+			'build' => null,
+			'rev' => null,
+			'sitename' => null,
+			'configname' => null,
+			'server_address' => null,
+			'client_cert' => null,
+			'client_cert_password' => null,
+			'drop_location' => null,
+			'software_scan_running_processes' => null,
+			'software_scan_jar' => null,
+			'saas_chrome_enabled' => null,
+			'scan_include_paths' => null,
+			'scan_exclude_paths' => null,
+			'http_ssl_verify' => null,
+			'snowpack_count' => null
+		);
+
+		// Process each key
+		foreach ($typeList as $key => $value) {
+			$this->rs[$key] = $value;
+			if (array_key_exists($key, $myList)) {
+				$this->rs[$key] = $myList[$key];
+			}
+		}
+
+		// Save the data, I want some soup
+		$this->save();
 	}
 }

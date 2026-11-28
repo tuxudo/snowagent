@@ -1,0 +1,9 @@
+type: scrollbox
+widget_id: snowagent-configname-widget
+api_url: /module/snowagent/get_config_names
+i18n_title: snowagent.configname
+i18n_tooltip: "Snow Agent configuration name distribution. configuration name and count."
+icon: fa-cogs
+listing_link: /show/listing/snowagent/snowagent
+search_key: configname
+badge: count
