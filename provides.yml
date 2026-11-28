@@ -1,4 +1,3 @@
-icon: fa-barcode
 client_tabs:
     snowagent:
         view: snowagent_tab

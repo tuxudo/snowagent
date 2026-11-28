@@ -1,14 +1,4 @@
-<div id="lister" style="font-size: large; float: right;">
-    <a href="/show/listing/snowagent/snowagent" title="List">
-        <i class="btn btn-default tab-btn fa fa-list-alt"></i>
-    </a>
-</div>
-<div id="report_btn" style="font-size: large; float: right;">
-    <a href="/show/report/snowagent/snowagent_report" title="Report">
-        <i class="btn btn-default tab-btn fa fa-bar-chart-o"></i>
-    </a>
-</div>
-<h2><i class="fa fa-barcode"></i> <span data-i18n="snowagent.snowagent"></span></h2>
+<h2><span data-i18n="snowagent.snowagent"></span></h2>
 <div id="snowagent-tab"></div>
 
 <div id="snowagent-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
