@@ -1,0 +1,9 @@
+type: scrollbox
+widget_id: snowagent-versions-widget
+api_url: /module/snowagent/get_versions
+i18n_title: snowagent.snowagent_versions
+i18n_tooltip: "Snow Agent version distribution. version number and count."
+icon: fa-barcode
+listing_link: /show/listing/snowagent/snowagent
+search_key: version
+badge: count

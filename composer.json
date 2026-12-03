@@ -1,1 +1,6 @@
-{"name":"tuxudo/snowagent","license":"MIT","description":"Snowagent module for munkireport."}
+{
+    "name": "tuxudo/snowagent",
+    "license": "MIT",
+    "description": "Snowagent module for munkireport.",
+    "homepage": "https://github.com/tuxudo/snowagent"
+}
